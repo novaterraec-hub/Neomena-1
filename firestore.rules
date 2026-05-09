@@ -1,0 +1,61 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 0. Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 3. Primitives
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    // 1. Nodes Collection (Neural Grid)
+    match /nodes/{nodeId} {
+      function isValidNode(data) {
+        return data.label is string && data.label.size() <= 200 &&
+               data.description is string && data.description.size() <= 5000 &&
+               data.type in ['aprendizaje', 'miedo', 'identidad', 'archivo', 'central'] &&
+               data.files is list && data.files.size() <= 20;
+      }
+
+      // Allow all signed-in users to read the shared hive
+      allow read: if isSignedIn();
+      
+      // Allow creation by verified users
+      allow create: if isSignedIn() && isValidNode(incoming()) && 
+                      incoming().userId == request.auth.uid &&
+                      incoming().createdAt == request.time;
+      
+      // Allow updates/deletes by owner
+      allow update, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // 2. Metrics Collection
+    match /metrics/{metricId} {
+      allow create: if isSignedIn() && incoming().userId == request.auth.uid;
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // 3. Questions / IA interactions
+    match /questions/{questionId} {
+      allow create: if isSignedIn() && incoming().userId == request.auth.uid;
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // 4. Quizzes
+    match /quizzes/{quizId} {
+      allow read, write: if isSignedIn() && (resource == null || resource.data.userId == request.auth.uid);
+    }
+  }
+}

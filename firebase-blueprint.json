@@ -1,0 +1,83 @@
+{
+  "entities": {
+    "Node": {
+      "title": "Nodo NEOMENA",
+      "description": "Una celda o nodo en la red neuronal de NEOMENA.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "description": { "type": "string" },
+        "type": { "type": "string", "enum": ["central", "aprendizaje", "miedo", "identidad", "archivo"] },
+        "x": { "type": "string" },
+        "y": { "type": "string" },
+        "files": { 
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "url": { "type": "string" },
+              "format": { "type": "string", "enum": ["text", "audio", "video", "image"] },
+              "createdAt": { "type": "string", "format": "date-time" }
+            }
+          }
+        },
+        "thumbnailUrl": { "type": "string" }
+      },
+      "required": ["id", "label", "type"]
+    },
+    "Metric": {
+      "title": "Métrica de Uso",
+      "description": "Registro de actividad de usuario en NEOMENA.",
+      "type": "object",
+      "properties": {
+        "timestamp": { "type": "string", "format": "date-time" },
+        "action": { "type": "string" },
+        "details": { "type": "string" },
+        "userId": { "type": "string" }
+      }
+    },
+    "Question": {
+      "title": "Pregunta de Usuario",
+      "description": "Pregunta realizada a NEOMENA.",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "format": { "type": "string", "enum": ["text", "audio"] },
+        "answer": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Quiz": {
+      "title": "NeoQuiz",
+      "description": "Evaluación de aprendizaje del usuario.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "score": { "type": "number" },
+        "completed": { "type": "boolean" },
+        "userId": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/nodes/{nodeId}": {
+      "schema": "Node",
+      "description": "Colección de nodos de la red NEOMENA."
+    },
+    "/metrics": {
+      "schema": "Metric",
+      "description": "Registros de analíticas de uso."
+    },
+    "/questions": {
+      "schema": "Question",
+      "description": "Historial de preguntas y respuestas de la IA."
+    },
+    "/quizzes/{quizId}": {
+      "schema": "Quiz",
+      "description": "Resultados de evaluaciones de aprendizaje."
+    }
+  }
+}

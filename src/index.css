@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: #000000;
+  --color-on-surface: #ffffff;
+  --color-primary: #ffffff;
+  --color-primary-dim: #eeeeee;
+  --color-secondary: #888888;
+  --color-tertiary: #cccccc;
+  --color-error: #ff3333;
+  
+  --animate-spin-slow: spin-slow 10s linear infinite;
+
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes fire-pulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(255, 100, 0, 0.4), inset 0 0 20px rgba(255, 100, 0, 0.4); border-color: rgba(255, 120, 0, 0.8); }
+    50% { box-shadow: 0 0 40px rgba(255, 150, 0, 0.6), inset 0 0 30px rgba(255, 150, 0, 0.6); border-color: rgba(255, 200, 0, 1); }
+  }
+
+  @keyframes jitter {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(1px, -1px); }
+    50% { transform: translate(-1px, 1px); }
+    75% { transform: translate(1px, 1px); }
+  }
+
+  --color-hive-bg: #000000;
+  --color-hive-border: #333333;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-on-surface font-sans;
+  }
+}
+
+@layer utilities {
+  .hive-grid {
+    background-image: 
+      linear-gradient(30deg, #333333 12%, transparent 12.5%, transparent 87%, #333333 87.5%, #333333),
+      linear-gradient(150deg, #333333 12%, transparent 12.5%, transparent 87%, #333333 87.5%, #333333),
+      linear-gradient(30deg, #333333 12%, transparent 12.5%, transparent 87%, #333333 87.5%, #333333),
+      linear-gradient(150deg, #333333 12%, transparent 12.5%, transparent 87%, #333333 87.5%, #333333),
+      linear-gradient(60deg, #222222 25%, transparent 25.5%, transparent 75%, #222222 75.5%, #222222),
+      linear-gradient(60deg, #222222 25%, transparent 25.5%, transparent 75%, #222222 75.5%, #222222);
+    background-size: 80px 140px;
+    background-position: 0 0, 0 0, 40px 70px, 40px 70px, 0 0, 40px 70px;
+    opacity: 0.3;
+  }
+  .surgical-texture {
+    background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBg6iBsNJz1tbPJ8711x2HPDOYO_i8mSFDwRMrlGJF7hoH1QqiUmRtlqmFSFl_g94a80veMDv2wyJBQ4a2RZ3apWyIMrh92a1K9Q2lN6v0rfwl3ACKlhwBCvCwLveR2Mdz_fiGPtx7C_PumU3PtJGKYxEkYiLogF7NCiOHf34AI9n_ofqZ9xMPnl9bhuK9Z2MlFfJuWNBXyvUfcF7tXJEZ3qvfVjEvmfTi-EdEbOXPNYLNKcrk5qobf8S3Ebud5Oo-93vedKwT8O_lC");
+    opacity: 0.03;
+  }
+  
+  .neural-gradient {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dim) 100%);
+  }
+  
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+  }
+
+  .cockpit-glass {
+    box-shadow: inset 0 0 100px rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(2px);
+  }
+
+  .animate-fire {
+    animation: fire-pulse 2s ease-in-out infinite;
+  }
+
+  .animate-jitter {
+    animation: jitter 3s ease-in-out infinite;
+  }
+
+  .rune-glow {
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.9), 0 0 30px rgba(255, 255, 255, 0.5);
+  }
+}
